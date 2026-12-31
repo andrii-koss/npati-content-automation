@@ -22,7 +22,7 @@ final class Integration {
 		register_block_type(
 			'npati/store-link',
 			array(
-				'api_version'     => 2,
+				'api_version'     => 3,
 				'attributes'      => array(
 					'text'   => array(
 						'type'    => 'string',
@@ -43,7 +43,7 @@ final class Integration {
 		register_block_type(
 			'npati/listings',
 			array(
-				'api_version'     => 2,
+				'api_version'     => 3,
 				'attributes'      => array(
 					'mode'     => array(
 						'type'    => 'string',

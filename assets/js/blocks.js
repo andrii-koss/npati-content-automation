@@ -4,6 +4,7 @@
   const el = element.createElement,
     InspectorControls = blockEditor.InspectorControls;
   blocks.registerBlockType("npati/store-link", {
+    apiVersion: 3,
     title: i18n.__("NPATI Store Link", "npati-content-automation"),
     icon: "store",
     category: "widgets",
@@ -15,7 +16,7 @@
     edit: function (p) {
       return el(
         "div",
-        {},
+        blockEditor.useBlockProps(),
         el(
           InspectorControls,
           {},
@@ -42,6 +43,7 @@
     },
   });
   blocks.registerBlockType("npati/listings", {
+    apiVersion: 3,
     title: i18n.__("NPATI Listings", "npati-content-automation"),
     icon: "grid-view",
     category: "widgets",
@@ -53,7 +55,7 @@
     edit: function (p) {
       return el(
         "div",
-        {},
+        blockEditor.useBlockProps(),
         el(
           InspectorControls,
           {},

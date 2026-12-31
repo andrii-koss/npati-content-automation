@@ -2,9 +2,9 @@
 Contributors: npati
 Tags: content automation, ai content, post scheduling, openai, editorial calendar
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,7 @@ The API key is encrypted and stored only on the WordPress site. It is never sent
 * An NPATI account for connected marketplace and Hub features.
 * An OpenAI API key only for optional AI-assisted features.
 
-PHP 8.2 is currently used and recommended. The plugin has been tested with WordPress 7.1.
+PHP 8.2 is currently used and recommended. The plugin has been tested with WordPress 7.2.
 
 = External services and data disclosure =
 
@@ -183,6 +183,11 @@ Yes. Both integrations are optional and loaded only when available.
 7. Configure publishing, security, and optional OpenAI settings.
 
 == Changelog ==
+
+= 1.0.4 =
+* Tested with WordPress 7.2.
+* The NPATI blocks use the current block API and no longer show a notice in the editor console.
+* Fixed the Connections link in the profile menu, which opened an error page.
 
 = 1.0.3 =
 * Fixed remote WordPress commands: articles, categories, tags, media, and publishing requested through NPATI Hub are now executed instead of only being acknowledged.

@@ -15,6 +15,8 @@ const listing = {
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   try {
     const page = await browser.newPage();
+    // Videos are imitated below: a real answer from example.com would end the imitation with an error at a random moment.
+    await page.route(/example\.com\/.*\.mp4/, () => {});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setContent('<div class="npati-hub-admin"><button id="npati-profile-trigger"></button><div id="npati-hub-app" data-page="npati-market"></div></div>');
@@ -142,7 +144,7 @@ const listing = {
     if (await page.locator('#npati-listing-thumbnail figure').count()) throw new Error('Removing the video did not clear its thumbnail like the frontend');
     await page.locator('#npati-listing-video [data-target="listing-video"]').click();await page.waitForTimeout(300);
     if (!await page.locator('#npati-listing-video > figure video').count() || await page.locator('#npati-listing-video > [data-target="listing-video"]').count()) throw new Error('Uploaded video did not replace its original frontend upload square');
-    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => window.__generatedThumbnailUpload instanceof Blob && window.__importedAttachments.includes(904) && document.querySelector('#npati-listing-thumbnail > figure img'), null, { timeout: 15000 }).catch(() => {});
     if (!await page.locator('#npati-listing-thumbnail > figure img').count() || await page.locator('#npati-listing-thumbnail > [data-target="listing-thumbnail"]').count() || !(await page.evaluate(() => window.__generatedThumbnailUpload instanceof Blob && window.__importedAttachments.includes(904)))) throw new Error(`Video upload did not automatically generate, save and import its thumbnail: ${JSON.stringify(await page.evaluate(()=>({imports:window.__importedAttachments,generated:Boolean(window.__generatedThumbnailUpload),thumbnail:document.querySelector('#npati-listing-thumbnail')?.innerHTML})))}, errors: ${errors.join('; ')}`);
     while(await page.locator('#npati-listing-photos [data-action="remove-listing-upload"]').count())await page.locator('#npati-listing-photos [data-action="remove-listing-upload"]').first().click();
     const tallPreview=await page.locator('.npati-preview-card').evaluate(node=>({className:node.className,mediaHeight:getComputedStyle(node.querySelector('.npati-preview-media')).height}));

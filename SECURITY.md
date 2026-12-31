@@ -8,8 +8,8 @@ Security updates are provided for the current stable plugin version.
 
 | Version           | Supported |
 | ----------------- | --------- |
-| 1.0.3             | Yes       |
-| 1.0.2 and earlier | No        |
+| 1.0.4             | Yes       |
+| 1.0.3 and earlier | No        |
 
 ## Reporting a vulnerability
 
