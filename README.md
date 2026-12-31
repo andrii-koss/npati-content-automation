@@ -4,7 +4,7 @@
   <a href="npati-hub.php"><img src="https://img.shields.io/badge/WordPress-6.4%2B-21759B?logo=wordpress&logoColor=white" alt="Requires WordPress 6.4 or later"></a>
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white" alt="Requires PHP 7.4 or later"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL%20v2%2B-blue" alt="GPL v2 or later"></a>
-  <a href="npati-hub.php"><img src="https://img.shields.io/badge/Version-1.0.2-111111" alt="Current plugin version 1.0.2"></a>
+  <a href="npati-hub.php"><img src="https://img.shields.io/badge/Version-1.0.3-111111" alt="Current plugin version 1.0.2"></a>
 </p>
 
 <p align="center">

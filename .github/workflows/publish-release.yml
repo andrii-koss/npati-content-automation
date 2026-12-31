@@ -84,22 +84,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
+          $readme = Get-Content -LiteralPath 'readme.txt' -Raw
+          $section = [regex]::Match($readme, "(?ms)^= $([regex]::Escape($env:PLUGIN_VERSION)) =\s*\n(.*?)(?=^= |\z)")
+          if (-not $section.Success) { throw "readme.txt has no changelog for $env:PLUGIN_VERSION." }
+          $changes = $section.Groups[1].Value.Trim() -replace '(?m)^\* ', '- '
           $notes = @'
           ## NPATI Content Automation {{TAG}}
 
-          First public GitHub release of NPATI Content Automation for WordPress.
-
-          ### Highlights
-
-          - NPATI marketplace listing management
-          - Product photos, videos, and Shorts
-          - NPATI Hub social media scheduling
-          - WordPress content planning and editorial calendar
-          - CSV/XLSX bulk content import
-          - Optional OpenAI-assisted content generation
-          - Security and publishing controls
-          - WordPress 6.4+ support
-          - PHP 7.4+ support
+          {{CHANGES}}
 
           ### Installation
 
@@ -107,7 +99,7 @@ jobs:
 
           WordPress > Plugins > Add New Plugin > Upload Plugin
           '@
-          $notes = $notes.Replace('{{TAG}}', $env:GITHUB_REF_NAME).Replace('{{VERSION}}', $env:PLUGIN_VERSION)
+          $notes = $notes.Replace('{{TAG}}', $env:GITHUB_REF_NAME).Replace('{{VERSION}}', $env:PLUGIN_VERSION).Replace('{{CHANGES}}', $changes)
           $notesPath = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           Set-Content -LiteralPath $notesPath -Value $notes -Encoding utf8
           $assetPath = "dist/npati-content-automation-$env:PLUGIN_VERSION.zip"

@@ -4,7 +4,7 @@ Tags: content automation, ai content, post scheduling, openai, editorial calenda
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,10 @@ Yes. Both integrations are optional and loaded only when available.
 7. Configure publishing, security, and optional OpenAI settings.
 
 == Changelog ==
+
+= 1.0.3 =
+* Fixed remote WordPress commands: articles, categories, tags, media, and publishing requested through NPATI Hub are now executed instead of only being acknowledged.
+* Article details returned to NPATI Hub now include the public link, the preview link, and the last update time.
 
 = 1.0.2 =
 * Expanded user-facing documentation for existing Market, Hub, Content Planner, security, and optional OpenAI workflows.

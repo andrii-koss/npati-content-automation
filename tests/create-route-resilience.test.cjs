@@ -1,4 +1,4 @@
-const { chromium } = require('../../../frontend/node_modules/playwright');
+const { chromium } = require('../../npati-clone/frontend/node_modules/playwright');
 
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
@@ -18,7 +18,7 @@ const { chromium } = require('../../../frontend/node_modules/playwright');
       apiFetch.createNonceMiddleware = () => () => {};
       window.wp = { apiFetch, media: () => ({ on: () => {}, open: () => {} }) };
     });
-    await page.addScriptTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/js/admin.js' });
+    await page.addScriptTag({ path: require('path').join(__dirname, '../assets/js/admin.js') });
     await page.waitForSelector('#npati-listing-form');
     if (await page.locator('.npati-error').count()) throw new Error('Create route was replaced by the generic Hub error panel');
     if (!await page.locator('[name="title"]').count() || !await page.locator('[name="categoryId"]').count()) throw new Error('Create form fields are missing after a schema failure');

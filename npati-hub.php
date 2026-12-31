@@ -3,7 +3,7 @@
  * Plugin Name:       NPATI Content Automation
  * Plugin URI:        https://github.com/andrii-koss/npati-content-automation
  * Description:       Automate WordPress content with NPATI Hub: create, edit, schedule and publish posts, manage media, and optionally generate content with OpenAI.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            NPATI
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NPATI_HUB_VERSION', '1.0.2' );
+define( 'NPATI_HUB_VERSION', '1.0.3' );
 define( 'NPATI_HUB_DB_VERSION', '1' );
 define( 'NPATI_HUB_FILE', __FILE__ );
 define( 'NPATI_HUB_DIR', plugin_dir_path( __FILE__ ) );

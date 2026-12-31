@@ -1,4 +1,4 @@
-const { chromium } = require('../../../frontend/node_modules/playwright');
+const { chromium } = require('../../npati-clone/frontend/node_modules/playwright');
 
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
@@ -42,8 +42,8 @@ const { chromium } = require('../../../frontend/node_modules/playwright');
       HTMLMediaElement.prototype.play = function () { window.__overviewVideoPlayed = this.src; return Promise.resolve(); };
       HTMLMediaElement.prototype.pause = function () {};
     }, { publishedAt });
-    await page.addStyleTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/css/admin.css' });
-    await page.addScriptTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/js/admin.js' });
+    await page.addStyleTag({ path: require('path').join(__dirname, '../assets/css/admin.css') });
+    await page.addScriptTag({ path: require('path').join(__dirname, '../assets/js/admin.js') });
     await page.waitForSelector('.npati-publication-card');
     const publicationStatusStyles = await page.evaluate(() => {
       const host=document.createElement('div');

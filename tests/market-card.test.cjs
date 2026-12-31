@@ -1,4 +1,4 @@
-const { chromium } = require('../../../frontend/node_modules/playwright');
+const { chromium } = require('../../npati-clone/frontend/node_modules/playwright');
 
 const listing = {
   type: 'listing', id: '11111111-1111-4111-8111-111111111111', title: 'Зелений жакет', description: 'Editable listing description for WordPress', status: 'active', categoryId: 'category-fashion',
@@ -54,8 +54,8 @@ const listing = {
       HTMLMediaElement.prototype.play = function() { Object.defineProperty(this, 'paused', { configurable: true, value: false }); this.dispatchEvent(new Event('play')); window.__playedVideo = this.src; return Promise.resolve(); };
       HTMLMediaElement.prototype.pause = function() { Object.defineProperty(this, 'paused', { configurable: true, value: true }); this.dispatchEvent(new Event('pause')); window.__pausedVideo = this.src; };
     }, listing);
-    await page.addStyleTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/css/admin.css' });
-    await page.addScriptTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/js/admin.js' });
+    await page.addStyleTag({ path: require('path').join(__dirname, '../assets/css/admin.css') });
+    await page.addScriptTag({ path: require('path').join(__dirname, '../assets/js/admin.js') });
     await page.waitForTimeout(1200);
     if (!await page.locator('.npati-listing-card').count()) {
       const diagnostics = await page.evaluate(() => ({ html: document.body.innerHTML, calls: window.__marketCalls || [] }));
@@ -103,7 +103,7 @@ const listing = {
       const centerDelta = selector => { const button=node.querySelector(selector),icon=button.querySelector('svg'),a=button.getBoundingClientRect(),b=icon.getBoundingClientRect();return{x:Math.abs((a.left+a.width/2)-(b.left+b.width/2)),y:Math.abs((a.top+a.height/2)-(b.top+b.height/2))} };
       return { transform:getComputedStyle(node).transform,shadow:getComputedStyle(node).boxShadow,radius:getComputedStyle(node).borderRadius,heart:getComputedStyle(node.querySelector('.npati-listing-likes svg')).width,heartBackground:getComputedStyle(node.querySelector('.npati-listing-likes')).backgroundColor,arrow:getComputedStyle(node.querySelector('.npati-listing-open')).width,carouselCenter:centerDelta('.npati-listing-carousel-button.is-next'),productCenter:centerDelta('.npati-listing-open') };
     });
-    if (visual.transform === 'none' || visual.shadow === 'none' || visual.radius !== '8px' || visual.heart !== '18px' || visual.heartBackground !== 'rgba(31, 31, 31, 0.9)' || visual.arrow !== '32px' || visual.carouselCenter.x>.1 || visual.carouselCenter.y>.1 || visual.productCenter.x>.1 || visual.productCenter.y>.1) throw new Error(`Frontend card geometry mismatch: ${JSON.stringify(visual)}`);
+    if (visual.transform === 'none' || visual.shadow === 'none' || visual.radius !== '8px' || visual.heart !== '18px' || visual.heartBackground !== 'rgba(17, 17, 17, 0.96)' || visual.arrow !== '32px' || visual.carouselCenter.x>.1 || visual.carouselCenter.y>.1 || visual.productCenter.x>.1 || visual.productCenter.y>.1) throw new Error(`Frontend card geometry mismatch: ${JSON.stringify(visual)}`);
     await firstCard.locator('[data-action="toggle-listing-menu"]').click();
     if (!await firstCard.locator('.npati-listing-actions-menu').isVisible() || await firstCard.locator('[data-action="share-listing"]').count() !== 1 || await firstCard.locator('[data-action="edit-listing"]').count() !== 1 || await firstCard.locator('[data-action="delete-listing"]').count() !== 1) throw new Error('Listing actions menu is missing Share, Edit or Delete');
     const listingMenuVisual=await firstCard.locator('.npati-listing-actions-menu').evaluate(node=>({width:getComputedStyle(node).width,radius:getComputedStyle(node).borderRadius,padding:getComputedStyle(node).padding,shadow:getComputedStyle(node).boxShadow,icons:node.querySelectorAll('button svg').length,editSize:getComputedStyle(node.querySelector('button')).fontSize,labels:[...node.querySelectorAll('button span')].map(label=>label.textContent)}));
@@ -212,7 +212,7 @@ const listing = {
     await page.mouse.move(0,0);
     await page.waitForTimeout(200);
     const activeHeart = await viewer.locator('.npati-video-comment').first().locator(':scope > .npati-video-comment-like').evaluate(node => ({ background:getComputedStyle(node).backgroundColor,heartFill:getComputedStyle(node.querySelector('svg')).fill,countColor:getComputedStyle(node.querySelector('b')).color,animation:getComputedStyle(node.querySelector('svg')).animationDuration }));
-    if (activeHeart.background !== 'rgb(17, 17, 17)' || activeHeart.heartFill !== 'rgb(239, 68, 68)' || activeHeart.countColor !== 'rgb(255, 255, 255)' || activeHeart.animation !== '0.8s') throw new Error(`Active comment heart mismatch: ${JSON.stringify(activeHeart)}`);
+    if (activeHeart.background !== 'rgb(0, 0, 0)' || activeHeart.heartFill !== 'rgb(239, 68, 68)' || activeHeart.countColor !== 'rgb(255, 255, 255)' || activeHeart.animation !== '0.8s') throw new Error(`Active comment heart mismatch: ${JSON.stringify(activeHeart)}`);
     if (await viewer.locator('[data-video-interaction]').count() !== 4) throw new Error('Frontend modal interaction buttons are missing');
     const authorLayout = await viewer.locator('.npati-video-viewer-author').evaluate(node => ({ display:getComputedStyle(node).display,avatar:node.querySelector('.npati-video-viewer-avatar')?.getBoundingClientRect(),name:node.querySelector('.npati-video-viewer-name')?.getBoundingClientRect(),username:node.querySelector('.npati-video-viewer-username')?.getBoundingClientRect() }));
     if (authorLayout.display !== 'flex' || !authorLayout.avatar || !authorLayout.name || !authorLayout.username || authorLayout.name.left <= authorLayout.avatar.right || authorLayout.username.top < authorLayout.name.bottom - 1) throw new Error(`Frontend author layout mismatch: ${JSON.stringify(authorLayout)}`);

@@ -1,4 +1,4 @@
-const { chromium } = require('../../../frontend/node_modules/playwright');
+const { chromium } = require('../../npati-clone/frontend/node_modules/playwright');
 
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
@@ -31,8 +31,8 @@ const { chromium } = require('../../../frontend/node_modules/playwright');
       apiFetch.createNonceMiddleware = () => () => {};
       window.wp = { apiFetch };
     }, { publicationDate });
-    await page.addStyleTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/css/admin.css' });
-    await page.addScriptTag({ path: 'D:/npati/npati-clone/wordpress-plugin/npati-hub/assets/js/admin.js' });
+    await page.addStyleTag({ path: require('path').join(__dirname, '../assets/css/admin.css') });
+    await page.addScriptTag({ path: require('path').join(__dirname, '../assets/js/admin.js') });
 
     await page.waitForSelector('[data-content-task="11111111-1111-4111-8111-111111111111"]');
     if (!await page.locator('[data-content-task="11111111-1111-4111-8111-111111111111"] [data-action="delete-content"]').count()) throw new Error('Published Content task has no Delete action');
